@@ -55,3 +55,13 @@ Open http://127.0.0.1:41765/ using the numeric address. Port 41766 is the option
 | receipt-lab/work.html | Saved synthetic paid-work examples |
 
 The core corpus comes from [Verification Core](https://github.com/minikwave/verification-core). This lab does not certify x402 compatibility, real settlement or external adoption. Original app code is MIT. The upstream engine retains its Apache-2.0 license. See [NOTICE](NOTICE.txt) and [security guidance](SECURITY.md).
+
+## Check all 52 exports with Verification Core
+
+The optional command below imports executable JavaScript from a second checkout. Use only a reviewed local copy. Start in this repository with a sibling checkout of [Verification Core at 321efbe](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4). Neither a package install nor a live service is needed.
+
+```sh
+node verify-with-core.mjs --trusted-core ../verification-core
+```
+
+This regenerates every case from the lab, asks the independent checker to recompute both policies and flips a decision under each policy to verify rejection. Expect 104 evaluations and 104 rejected alterations. Share the JSON summary and the two commit IDs for a reproduction report. Exclude payment records and credentials. A passing synthetic test does not establish a real integration.
