@@ -1,0 +1,106 @@
+{
+  "commit": "e4a8727d5c6807233b8976f28494bbdac7bc1c6e",
+  "origin": "cognizant-ai-labs/agentic-web",
+  "files": [
+    {
+      "path": "runtime/LICENSE.txt",
+      "sha": "d9a10c0d8e868ebf8da0b3dc95bb0be634c34bfe"
+    },
+    {
+      "path": "runtime/README.md",
+      "sha": "b301379ef34c43bdc979269a2114bd1af58ac04a"
+    },
+    {
+      "path": "runtime/action-bridge.js",
+      "sha": "8e9de9809d5d7396b84982783c38b53eb2f8379d"
+    },
+    {
+      "path": "runtime/action-transport.js",
+      "sha": "b94c17ad6969ebffae20fd83294113f640af45db"
+    },
+    {
+      "path": "runtime/actions.js",
+      "sha": "724020189cda63f6a7da4589a7c46829b0895963"
+    },
+    {
+      "path": "runtime/cruse.js",
+      "sha": "2dd11d52ab14a80e2f878380a2a6fe10c3b36deb"
+    },
+    {
+      "path": "runtime/discovered-actions.js",
+      "sha": "9503da0c80a320120be4f909a48205876e108588"
+    },
+    {
+      "path": "runtime/engine.js",
+      "sha": "19e39f06da42c513bfa9c5e54174203eb654755c"
+    },
+    {
+      "path": "runtime/execution-stream.js",
+      "sha": "7bf6b664b93c37df2e6bc33cc1a0bcde76cfa2d5"
+    },
+    {
+      "path": "runtime/form-actions.js",
+      "sha": "e61aaaba483c2c72558c75ffac8b4b4293452b02"
+    },
+    {
+      "path": "runtime/generated/graph.gen.mjs",
+      "sha": "78af857c960d3234cdf875c355f35a0b3f556247"
+    },
+    {
+      "path": "runtime/generated/sly_data.gen.mjs",
+      "sha": "e284d07f2acde5f1fe13da86f8b50ae2986760ef"
+    },
+    {
+      "path": "runtime/generated/validation.gen.mjs",
+      "sha": "2895b6d73aba705a1318ec1f3707218686dae822"
+    },
+    {
+      "path": "runtime/hocon.js",
+      "sha": "3ac068b7d3fff3f1158b5a3b5fb640dd81e91db8"
+    },
+    {
+      "path": "runtime/kernel.js",
+      "sha": "6a56f757657ec7336cefb44028cb809937aefc05"
+    },
+    {
+      "path": "runtime/llm.js",
+      "sha": "68b03a1ff789c515795db044d03880f5b4ca465a"
+    },
+    {
+      "path": "runtime/mcp.js",
+      "sha": "73750881b824ba7ea84597763fda1c3526524e2d"
+    },
+    {
+      "path": "runtime/model.js",
+      "sha": "d3e483e0a2364e5f7e58b138774a608c46e6ab6f"
+    },
+    {
+      "path": "runtime/remote.js",
+      "sha": "e22f6f10b14475611f72a96ad9c9a25e6c3729bd"
+    },
+    {
+      "path": "runtime/runner.js",
+      "sha": "67af86a4e8c0d9a0cdd2240819539f1d7b44c00b"
+    },
+    {
+      "path": "runtime/sandbox-worker.js",
+      "sha": "f14cf7d099fa33c55b4b81f163106f7efd162b54"
+    },
+    {
+      "path": "runtime/sandbox.js",
+      "sha": "021bbc6d5c211a444e1aa6c0d47e560199192e49"
+    },
+    {
+      "path": "runtime/trace.js",
+      "sha": "4d6dbcfb75cea3989a9a6cc521cff9fb40b68abc"
+    },
+    {
+      "path": "runtime/turn-control.js",
+      "sha": "ef0e19f655e2331ed8039a222e5416cdb29f2f4a"
+    },
+    {
+      "path": "runtime/web-crypto.js",
+      "sha": "06fc8c2bb5211e7a09d8d606b9d887f397f9b5f0"
+    }
+  ]
+}

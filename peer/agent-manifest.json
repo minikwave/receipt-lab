@@ -1,0 +1,20 @@
+{
+  "networks": [
+    {
+      "name": "review",
+      "front_man": "triage",
+      "hocon": "./review.network.json",
+      "description": "Find a public synthetic receipt example and compare continuation policies",
+      "sample_queries": [
+        "bound-fallback",
+        "another-operation"
+      ]
+    }
+  ],
+  "brand": "Receipt Lab",
+  "peer_policy": {
+    "mode": "closed",
+    "private_fields": [],
+    "requires_consent": true
+  }
+}

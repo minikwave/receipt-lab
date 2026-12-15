@@ -1,0 +1,44 @@
+{
+  "brand": "Receipt Lab",
+  "networks": [
+    {
+      "name": "review",
+      "front_man": "triage",
+      "hocon": "./review.network.json",
+      "description": "Find a public synthetic receipt example and compare continuation policies",
+      "sample_queries": [
+        "bound-fallback",
+        "another-operation"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "/v1",
+    "model": "SmolLM2-135M-Instruct-int8",
+    "mock": false
+  },
+  "peer_policy": {
+    "mode": "closed",
+    "private_fields": [],
+    "requires_consent": true
+  },
+  "allowed_peers": [],
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.mjs",
+    "agentTools": [
+      "compare_evidence"
+    ]
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "review",
+        "front_man": "triage",
+        "url": "review"
+      }
+    ],
+    "imports": []
+  }
+}

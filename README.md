@@ -1,0 +1,57 @@
+# Receipt Lab
+
+**Which evidence lets an agent continue after a paid tool call?**
+
+[Try a missing amount](https://receipt-lab-production.up.railway.app/#case=bound-fallback) · [한국어](README.ko.md) · [Contributing](CONTRIBUTING.md) · [Licensing](NOTICE.txt)
+
+Compare two policies on the same 52 synthetic scenarios. A missing amount is different from a missing receipt. A second record can supply the former when it matches the transaction and currency. A retry should reuse the first result. A new order cannot reuse that payment.
+
+The model recommends a topic to inspect. The policy checks are deterministic. The example has no wallet, charge endpoint, or permission to release funds. Use synthetic questions only.
+
+## Fast local test
+
+Use Node.js 22.14 or 24.22. No npm install, API key, or model weights are needed for the offline checks.
+
+```sh
+node check.mjs
+```
+
+The checks verify the pinned runtime files, 104 policy results, the public case file format, a separate 22-decision walkthrough, input selection and interruption handling. Protocol tests inject a local inference worker. The interactive demo needs the real model.
+
+## Check a downloaded case independently
+
+In a separate [Verification Core checkout](https://github.com/minikwave/verification-core/tree/7c84651a01fdfc1cd5c2fbc4ca2958797a3ab1ab), run `node scripts/check-case.mjs /path/to/receipt-case.json`. This recomputes both policies and every attempt. The file contains a synthetic scenario ID, an input digest and deterministic decisions. It excludes the question and model recommendation. It does not prove that anyone paid or ran a particular server.
+
+## Run the interactive site
+
+Use Python 3.12 or 3.13 in a fresh virtual environment. Run these commands in a POSIX shell with that environment activated. On Windows use `$env:LAB_MODEL_DIR` and `$env:LAB_PYTHON` for the same environment variables.
+
+```sh
+cd receipt-lab
+python -m pip install -r requirements.txt
+python fetch_model.py ../model
+python check_model.py
+LAB_PYTHON="$(command -v python)" LAB_MODEL_DIR="$(cd ../model && pwd)" node server.mjs
+```
+
+Open http://127.0.0.1:41765/ using the numeric address. Port 41766 is the optional network peer. Downloading the pinned model requires internet access and about 139 MB of model files. The model and Python packages are external inputs, separate from the small included classifier.
+
+## Understand the boundary
+
+1. The browser maps an English or Korean question to a public case. The graph issues a read-only tool request. The site uses the case ID and public inputs for inference.
+2. Two calls score the same topics in different orders. Unstable or unsupported suggestions do not replace the deterministic checks. Typed follow-up questions are processed in the browser.
+3. After a successful comparison the browser can export a case. A denied peer request or failed review clears the previous export.
+4. Consent to use the peer applies to one review. The peer provides public JSON. The primary site keeps its own inference and tool permissions. See [deployment details](receipt-lab/README.md).
+
+### Components
+
+| Location | Role |
+| --- | --- |
+| receipt-lab/site-actions.mjs and decide.mjs | Rule checks and registered action |
+| receipt-lab/runtime/ | Pinned upstream engine with its original license |
+| receipt-lab/model.mjs and advice.mjs | Case selection and operator follow-up |
+| receipt-lab/rank.py and topics.npz | Classifier and model scoring |
+| peer/ | Read-only second origin |
+| receipt-lab/work.html | Saved synthetic paid-work examples |
+
+The core corpus comes from [Verification Core](https://github.com/minikwave/verification-core). This lab does not certify x402 compatibility, real settlement or external adoption. Original app code is MIT. The upstream engine retains its Apache-2.0 license. See [NOTICE](NOTICE.txt) and [security guidance](SECURITY.md).

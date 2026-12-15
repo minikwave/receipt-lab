@@ -1,0 +1,1190 @@
+{
+  "matched": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "amount-absent": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "amount-null": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "mismatch": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "zero-matches": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "zero-missing": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "receipt-absent": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount",
+          "receipt"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount",
+          "receipt"
+        ]
+      }
+    ]
+  ],
+  "payment-alone": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount",
+          "receipt"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "receipt"
+        ]
+      }
+    ]
+  ],
+  "receipt-alias": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "null-uses-receipt-alias": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "payment-fallback": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "empty-fallback": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "receipt-precedes-alias": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "alias-precedes-payment": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "large-minor-units": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "adjacent-large-amount": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ]
+  ],
+  "bound-match": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "bound-zero-alias": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "receipt-wrong-transaction": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "receipt-wrong-currency": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ]
+  ],
+  "receipt-both-wrong": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency",
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency",
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "bound-fallback": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": []
+      }
+    ]
+  ],
+  "fallback-wrong-transaction": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount",
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "fallback-wrong-currency": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount",
+          "currency"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ]
+  ],
+  "extra-payment-wrong-transaction": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "extra-payment-wrong-currency": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ]
+  ],
+  "receipt-missing-transaction": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "receipt-missing-currency": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency"
+        ]
+      }
+    ]
+  ],
+  "payment-missing-identity": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency",
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency",
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "missing-expected-transaction": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "opaque-id-case": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "both-records-disagree": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency",
+          "transactionId"
+        ]
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "currency",
+          "transactionId"
+        ]
+      }
+    ]
+  ],
+  "fresh-and-normal-retry": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      }
+    ]
+  ],
+  "another-operation": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "duplicateEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "duplicateEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      }
+    ]
+  ],
+  "max-age-inclusive": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "expired-before-duplicate": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "expired-first-presentation": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "future-then-issued": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "futureEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "futureEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "same-key-different-receipt": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "retry-changed-amount": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "retry-rebound-transaction": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "retry-redated-evidence": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "retryConflict"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "validation-failure-does-not-reserve": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "payment-reuse-is-atomic": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "duplicateEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "duplicateEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "expired-extra-payment": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "fallback-retry-and-reuse": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "retry"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "duplicateEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "stale-fallback": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "amount",
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "missing-id": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "evidenceId"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "evidenceId"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "missing-time": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "issuedAtMs"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "issuedAtMs"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ],
+  "repeated-id-in-one-claim": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "evidenceId"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "evidenceId"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "invalid-age-window": [
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "useContext"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ],
+    [
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "useContext"
+        ],
+        "use": "rejected"
+      },
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      }
+    ]
+  ],
+  "zero-age-window": [
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ],
+    [
+      {
+        "mayContinue": true,
+        "failedChecks": [],
+        "use": "first-use"
+      },
+      {
+        "mayContinue": false,
+        "failedChecks": [
+          "staleEvidence"
+        ],
+        "use": "rejected"
+      }
+    ]
+  ]
+}

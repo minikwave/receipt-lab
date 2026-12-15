@@ -1,0 +1,15 @@
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+.env*
+model/
+*.onnx
+*.log
+*.zip
+*.pem
+*.key
+*.mp4
+*.hwpx
+*.npz
+!receipt-lab/topics.npz

@@ -1,0 +1,21 @@
+Receipt Lab includes components distributed under two licenses.
+
+Verification Core v0.1.0, copyright (c) 2026 minikwave.
+https://github.com/minikwave/verification-core/releases/tag/v0.1.0
+See LICENSE for the MIT terms.
+
+The runtime directory contains unmodified files from the guesthouse example at
+https://github.com/cognizant-ai-labs/agentic-web/tree/e4a8727d5c6807233b8976f28494bbdac7bc1c6e/examples/guesthouse_agentified/runtime
+The original runtime README and Apache License 2.0 are in that directory.
+Only the files listed in runtime-files.json are included. This example uses
+the manual agent runner, without the optional LangChain bundle, starter UI,
+or BYOK interface. Local adapters, the constrained inference router,
+and the user interface live outside the runtime directory.
+
+This work has not been certified or endorsed by the organizers.
+
+
+Rankings are produced on the site server by SmolLM2-135M-Instruct using ONNX Runtime.
+The server downloads pinned model data at build time. No model weights are served to browsers.
+https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+https://huggingface.co/onnx-community/SmolLM2-135M-Instruct-ONNX/tree/b8a5c0f183b78c55955a5364f610c36668b5e681

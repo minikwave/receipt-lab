@@ -1,0 +1,12 @@
+*
+!*.json
+!*.mjs
+!*.css
+!*.html
+!LICENSE
+!NOTICE.txt
+!runtime/
+!runtime/**
+!*.py
+!requirements.txt
+!topics.npz

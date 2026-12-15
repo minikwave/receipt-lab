@@ -1,0 +1,76 @@
+{
+  "name": "review",
+  "metadata": {
+    "description": "Synthetic agent receipt review",
+    "private_context": {
+      "upstream": [],
+      "downstream": []
+    }
+  },
+  "tools": [
+    {
+      "name": "triage",
+      "function": {
+        "description": "Select a published example and delegate evidence review.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "scenario"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Rank a review topic from this synthetic example and delegate the scenario and first choice to reviewer. Do not decide whether to continue.",
+      "tools": [
+        "reviewer"
+      ]
+    },
+    {
+      "name": "reviewer",
+      "function": {
+        "description": "Compare policies using a local read-only action.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "scenario": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            },
+            "forward": {
+              "type": "string",
+              "enum": [
+                "amount",
+                "receipt",
+                "transaction",
+                "currency",
+                "reuse",
+                "time",
+                "identity",
+                "matched"
+              ]
+            }
+          },
+          "required": [
+            "scenario",
+            "forward"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "instructions": "Rank a second topic in reversed order. Send the scenario and both choices to the local comparison action. Its policy results are authoritative.",
+      "tools": []
+    }
+  ],
+  "max_steps": 3,
+  "llm_config": {
+    "model_name": "SmolLM2-135M-Instruct-int8"
+  }
+}
