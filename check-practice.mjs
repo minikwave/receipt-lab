@@ -2,15 +2,14 @@ import assert from "node:assert/strict";
 import {readFileSync,statSync} from "node:fs";
 import {resolve} from "node:path";
 import {pathToFileURL} from "node:url";
-import {experiment,options} from "./receipt-lab/practice.mjs";
+import {experiment,options,replayPractice} from "./receipt-lab/practice.mjs";
 import {guide} from "./receipt-lab/guide.mjs";
 
 if(process.argv.length===3){
  const path=process.argv[2],stat=statSync(path);
  assert(stat.isFile()&&stat.size<=16384);
  const data=readFileSync(path);
- const wanted=Buffer.from(JSON.stringify(experiment(JSON.parse(data).settings),null,2)+"\n");
- if(!data.equals(wanted))throw Error("Practice file changed");
+ replayPractice(data);
  console.log("PRACTICE_MATCH synthetic exercise only");
 }else{
  assert(process.argv.length===4&&process.argv[2]==="--trusted-core");
@@ -19,6 +18,12 @@ if(process.argv.length===3){
  for(const receipt of options.receipt)for(const payment of options.payment)
  for(const transaction of options.transaction)for(const currency of options.currency)for(const use of options.use){
   const record=experiment({receipt,payment,transaction,currency,use});
+  const json=JSON.stringify(record,null,2)+"\n";
+  assert.deepEqual(replayPractice(Buffer.from(json)),record);
+  for(const invalid of [json.trim(),json.replace('"canExecute": false','"canExecute": true'),
+    json.replace('"synthetic": true','"synthetic": false, "synthetic": true')]){
+    assert.throws(()=>replayPractice(Buffer.from(invalid)));
+  }
   for(const p of record.policies){
     const ledger=createCaptureLedger();
     const actual=record.input.attempts.map(({capture,operationId,nowMs,maxAgeMs})=>

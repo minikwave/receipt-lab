@@ -26,3 +26,15 @@ export function experiment(settings) {
     policies:policies.map(policy=>({policy,attempts:inspectPolicy(input,policy)})),
     canExecute:false,externalAdoption:false};
 }
+
+
+// Use the same canonical byte representation as the downloadable exercise.
+// Never use decisions or labels taken directly from an uploaded file.
+export function replayPractice(bytes) {
+  if(!(bytes instanceof Uint8Array)||!bytes.length||bytes.length>16384)throw Error("Invalid practice length");
+  const parsed=JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+  const clean=experiment(parsed.settings);
+  const expected=new TextEncoder().encode(JSON.stringify(clean,null,2)+"\n");
+  if(bytes.length!==expected.length||!expected.every((b,i)=>bytes[i]===b))throw Error("Practice file changed");
+  return clean;
+}

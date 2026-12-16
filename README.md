@@ -91,3 +91,10 @@ This regenerates every case from the lab, asks the independent checker to recomp
 Open [Practice](https://receipt-lab-production.up.railway.app/practice.html) and change the five selectors. The page computes two policies on the device with no model or payment call. Each change resets the ledger. The optional second attempt reuses it. These 144 combinations are exercises, separate from the 52 published cases. Do not put real receipts in this tool.
 
 Run `node check-practice.mjs practice.json` on the original exercise download to reproduce it offline. A match never allows payment. To compare every exercise against a trusted source checkout or installed package, run `node check-practice.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core`. Expect 288 policy evaluations covering 504 attempts.
+
+
+### Replay a practice file locally
+
+Open `/practice.html`, pin the current example or choose the unmodified JSON downloaded by the exercise. The browser recreates the decisions under both policies and compares every byte before using the settings. Change a field to compare the attempts, reasons and next steps. A changed or unreadable file clears the baseline. Reset clears the comparison. The import is limited to 16 KiB and makes no network requests. Only use the fictional exercise files. A match does not authenticate a sender, authorize execution or establish adoption.
+
+연습 화면에서 기준 조건을 고정하거나 저장한 JSON을 다시 여세요. 영수증 금액과 거래 ID 등을 바꾸면 정책별로 어떤 시도의 판단이 달라졌는지 확인할 수 있습니다. 실제 영수증·개인정보를 넣지 마세요.
