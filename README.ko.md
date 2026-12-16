@@ -21,6 +21,14 @@ node receipt-lab/server.mjs
 
 Node.js 22.14 또는 24.22에서 `node check.mjs`로 합성 사례를 검사합니다. 이 시험은 추론 작업자를 대체합니다. 실제 모델을 실행하는 절차는 [설치 안내](README.md)에 있습니다. AI는 검토 순서를 제안하며 승인 권한이 없습니다. 실제 거래나 고객 자료를 입력하지 마세요.
 
+## 주 서비스 배포 폴더 만들기
+
+변경 사항이 없는 저장소 최상위에서 `node prepare-deploy.mjs ../receipt-lab-primary`를 실행하세요. 저장소 밖의 기존 상위 폴더 아래에 새 경로를 지정합니다. Git에 기록된 주 서비스 파일을 원본 바이트 그대로 복사하고 런타임 해시를 대조합니다. 기존 폴더나 미반영 변경이 있으면 중단합니다. 성공한 결과만 사용하세요. 보조 서비스는 포함하지 않으며 업로드와 배포도 실행하지 않습니다.
+
+임시 복제본 검사는 `node check-deploy.mjs`로 실행합니다. 포트 41767과 41768을 사용하는 `node check.mjs`와 순서대로 실행하세요.
+
 ## 두 공개 저장소를 함께 검사하기
 
-신뢰할 수 있는 [Verification Core 사본](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4)을 옆 폴더에 두고 `node verify-with-core.mjs --trusted-core ../verification-core`를 실행합니다. 지정한 경로의 코드를 실행하므로 검토한 폴더만 사용하세요. 정상 판정 104개와 변경된 판정 104개의 거부 여부를 대조합니다.
+[Verification Core v0.2.0](https://github.com/minikwave/verification-core/releases/tag/v0.2.0)을 사용할 때는 옆에 `core-consumer` 폴더를 만들고 그 안에서 릴리스에 안내된 대로 오프라인 설치를 진행하세요. 이 저장소로 돌아와 `node verify-with-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core`를 실행하면 설치본으로 두 정책을 대조합니다.
+
+소스로 검사하려면 신뢰할 수 있는 [Verification Core 사본](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4)을 옆 폴더에 두고 `node verify-with-core.mjs --trusted-core ../verification-core`를 실행합니다. 지정한 경로의 코드를 실행하므로 검토한 폴더만 사용하세요. 정상 판정 104개와 변경된 판정 104개의 거부 여부를 대조합니다.

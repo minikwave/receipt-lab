@@ -30,6 +30,12 @@ The checks verify the pinned runtime files, 104 policy results, the public case 
 
 In a separate [Verification Core checkout](https://github.com/minikwave/verification-core/tree/7c84651a01fdfc1cd5c2fbc4ca2958797a3ab1ab), run `node scripts/check-case.mjs /path/to/receipt-case.json`. This recomputes both policies and every attempt. The file contains a synthetic scenario ID, an input digest and deterministic decisions. It excludes the question and model recommendation. It does not prove that anyone paid or ran a particular server.
 
+## Prepare the primary service
+
+From a clean checkout, run `node prepare-deploy.mjs ../receipt-lab-primary`. Choose a new directory outside the checkout under an existing parent. The utility reads only committed primary service blobs, preserving pinned bytes even on Windows. A dirty checkout, non-regular tree entry or existing output stops preparation. Use only a successful output. It contains the primary Dockerfile at the top level and excludes the peer. No upload or deployment occurs.
+
+Run `node check-deploy.mjs` for a local regression check in a temporary clone. Run separately from `node check.mjs` because both tests use ports 41767 and 41768.
+
 ## Run the interactive site
 
 Use Python 3.12 or 3.13 in a fresh virtual environment. Run these commands in a POSIX shell with that environment activated. On Windows use `$env:LAB_MODEL_DIR` and `$env:LAB_PYTHON` for the same environment variables.
@@ -66,7 +72,13 @@ The core corpus comes from [Verification Core](https://github.com/minikwave/veri
 
 ## Check all 52 exports with Verification Core
 
-The optional command below imports executable JavaScript from a second checkout. Use only a reviewed local copy. Start in this repository with a sibling checkout of [Verification Core at 321efbe](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4). Neither a package install nor a live service is needed.
+To test the [v0.2.0 release](https://github.com/minikwave/verification-core/releases/tag/v0.2.0) without cloning the verifier, follow its offline installation instructions in a new sibling directory named `core-consumer`. From this checkout run the following command.
+
+```sh
+node verify-with-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core
+```
+
+Both approaches import executable JavaScript. The second approach uses a source checkout. Use only a reviewed local copy. Start in this repository with a sibling checkout of [Verification Core at 321efbe](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4). Neither a package install nor a live service is needed.
 
 ```sh
 node verify-with-core.mjs --trusted-core ../verification-core
