@@ -32,9 +32,10 @@
 </details><button id="again" type="button" class="quiet" data-ko="현재 사례 다시 검사">Repeat checks</button></section>
 <section class="panel" id="exportPanel" hidden>
 <div class="row"><h2 data-ko="결과 재현하기">Reproduce this result</h2><a id="caseDownload" download="receipt-case.json" data-ko="사례 내려받기 · JSON">Download case · JSON</a></div>
-<p><a id="permalink" rel="noreferrer" target="_blank" data-ko="새 탭에서 열기">Open this example in a new tab</a> · <a href="https://github.com/minikwave/verification-core/blob/7c84651a01fdfc1cd5c2fbc4ca2958797a3ab1ab/docs/case-file.md" rel="noreferrer" target="_blank" data-ko="오프라인 확인 방법">Offline instructions</a></p>
+<p><a id="permalink" rel="noreferrer" target="_blank" data-ko="새 탭에서 열기">Open this example in a new tab</a> · <a id="checker" href="https://github.com/minikwave/verification-core/releases/tag/v0.2.0" rel="noreferrer" target="_blank" data-ko="오프라인 검증기 다운로드">Get the offline checker</a></p>
 <p data-ko="공개 사례 ID, 입력 해시, 두 정책의 결정을 저장합니다. 질문과 모델 추천은 제외합니다. 실거래를 증명하지 않습니다.">The file contains a public case ID, input hash and both decisions. It omits your question and the model’s suggestions. This is a synthetic comparison.</p>
-<code>node scripts/check-case.mjs receipt-case.json</code></section>
+<p data-ko="검증기를 설치한 폴더에서 원본 파일을 확인하세요.">Run in the checker installation folder with the original download.</p>
+<code>node node_modules/@minikwave/verification-core/scripts/check-case.mjs receipt-case.json</code></section>
 <section class="panel" id="tracePanel"><h2 data-ko="검토 이력">Review trace</h2>
 <ol id="trace"></ol>
 <details id="peerbox"><summary data-ko="두 번째 사이트로 교차 확인">Check with a second site</summary>
@@ -42,5 +43,5 @@
 <p data-ko="브라우저가 상대 사이트에서 구성 정보와 그래프만 받습니다. 질문이나 영수증은 보내지 않습니다. 추론과 읽기 전용 기준값 조회는 현재 사이트에서 진행합니다.">Your browser requests the peer’s manifest and graph, then runs them here. The peer receives no question or receipt. The current site handles inference and the read-only MCP reference check.</p>
 <div class="row"><button id="decline" class="quiet" data-ko="거절">Decline</button><button id="allow" data-ko="이번만 허용">Allow once</button></div></details></section>
 <footer><p data-ko="실제 결제 정보나 개인정보를 입력하지 마세요. 질문은 브라우저 안에서 처리합니다. 실시간 검토는 공개 사례 ID와 합성 검사 결과를 현재 사이트에 전송합니다.">Use only synthetic examples. Typed questions stay in your browser. Live review sends a public case ID and synthetic tool exchanges to this site's model adapter.</p>
-<a href="https://github.com/minikwave/receipt-lab" rel="noreferrer" data-ko="소스와 참여 방법">Source and contributing</a> · <a href="https://github.com/minikwave/verification-core/releases/tag/v0.1.0" rel="noreferrer" data-ko="릴리스 및 검사 결과">Release and test report</a> · <a href="/agent-manifest.json">Manifest</a> · <a href="/LICENSE">MIT</a> · <a href="/NOTICE.txt">Credits</a> · <a href="/runtime/LICENSE.txt">Apache 2.0</a></footer>
+<a href="https://github.com/minikwave/receipt-lab" rel="noreferrer" data-ko="소스와 참여 방법">Source and contributing</a> · <a href="https://github.com/minikwave/verification-core/releases/tag/v0.1.0" rel="noreferrer" data-ko="판정 규칙 원본 0.1.0">Policy source 0.1.0</a> · <a href="/agent-manifest.json">Manifest</a> · <a href="/LICENSE">MIT</a> · <a href="/NOTICE.txt">Credits</a> · <a href="/runtime/LICENSE.txt">Apache 2.0</a></footer>
 </main><script type="module" src="/app.mjs"></script></body></html>

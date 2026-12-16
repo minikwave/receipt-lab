@@ -27,8 +27,26 @@ for(const [id] of intents){
  b.onclick=()=>{el("query").value="";menu.value=id;run();};
  el("shortcuts").append(b);
 }
+const traceKo=new Map([
+ ["Checking local definitions","주 사이트의 검토 항목을 확인합니다."],
+ ["Checking peer definitions","보조 사이트의 검토 항목을 확인합니다."],
+ ["Reviewer computed both decisions","두 정책의 판정을 계산했습니다."],
+ ["MCP matched the published fixture","MCP 결과가 공개 기준값과 일치합니다."],
+ ["Both agents ran inference and the reference action matched","두 에이전트가 추론을 마쳤고 기준 동작과 일치했습니다."]
+]);
+function traceText(message){
+ if(lang!=="ko")return message;
+ if(message.startsWith("Triage selected "))return "선택한 사례 · "+message.slice("Triage selected ".length);
+ return traceKo.get(message)??message;
+}
+function appendTrace(message){
+ const entry=item("li",traceText(message));
+ entry.dataset.message=message;
+ el("trace").append(entry);
+}
 function translate(){
  document.documentElement.lang=lang;
+ for(const entry of el("trace").children)entry.textContent=traceText(entry.dataset.message);
  for(const [node,original] of ui)node.textContent=t(original,node.dataset.ko);
  el("language").textContent=t("한국어","English");
  el("language").lang=t("ko","en");
@@ -200,7 +218,7 @@ async function run(mode="local",query="",consent=false){
      last={mode:"preview",answer:{id,decisions:compare_evidence({scenario:id})}};
      draw();return;
    }
-   const notify=x=>el("trace").append(item("li",x));
+   const notify=appendTrace;
    const answer=await review({primary:location.origin,peer,mode,consent,scenario:id,notify});
    const ref=await replayReference(answer,notify);
    const file=await caseFile(answer);

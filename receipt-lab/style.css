@@ -26,3 +26,4 @@ header a{font-size:14px;font-weight:600}
 @media(max-width:660px){#decisions{grid-template-columns:1fr}#choice{width:100%}#facts>div{flex:1;min-width:52px}#facts strong{font-size:16px}header a{font-size:12px}.mode label{font-size:13px}.hero{padding:17px 0 15px}.hero p{font-size:15px}#focusButton{flex:auto}}
 @media(max-width:375px){main{width:calc(100% - 24px)}.quiet,nav button{padding:6px 8px}header .row{gap:8px}}
 #modelDetail p{font-size:14px}
+@media(max-width:660px){#clarify{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}#follow,#focusButton{width:100%}}

@@ -48,6 +48,7 @@ try{
  assert.match(await p.textContent("#verdict"),/중단.*검사 통과/);
  assert.equal(await p.locator("#facts strong").first().textContent(),"2.00");
  assert.equal(await p.locator("#facts strong").nth(1).textContent(),"금액 누락");
+ assert((await p.locator("#follow").boundingBox()).width>240);
  await p.selectOption("#choice","payment-alone");
  assert.equal(await p.locator("#facts strong").nth(1).textContent(),"영수증 없음");
  await p.selectOption("#choice","bound-fallback");
@@ -57,6 +58,7 @@ try{
  assert.match(await p.textContent("#decisions"),/payment supplies/);
  assert.equal(await p.locator("#facts strong").nth(1).textContent(),"Amount missing");
  await p.setViewportSize({width:320,height:720});
+ assert((await p.locator("#follow").boundingBox()).width>210);
  const start=requests.length;
  for(const {id} of cases){
    await p.selectOption("#choice",id);
@@ -76,7 +78,10 @@ try{
  await p.locator("#caseDownload[href]").waitFor();
  await checkLayout();
  const before=requests.length;
+ assert.match(await p.textContent("#trace"),/주 사이트.*선택한 사례.*두 정책.*기준값.*추론/);
+ assert.equal(await p.getAttribute("#checker","href"),"https://github.com/minikwave/verification-core/releases/tag/v0.2.0");
  await p.click("#language");
+ assert.match(await p.textContent("#trace"),/Checking local.*Triage selected.*Both agents/);
  assert.equal(requests.length,before);
  const nextDownload=p.waitForEvent("download");
  await p.click("#caseDownload");
