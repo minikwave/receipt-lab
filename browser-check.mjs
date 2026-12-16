@@ -120,6 +120,10 @@ try{
  await p.click("#practice");
  await p.waitForSelector("#receipt");
  const idle=requests.length;
+ await p.click("#whatIf summary");
+ assert.equal(await p.locator("#variants article").count(),6);
+ assert.match(await p.textContent("#variants"),/영수증 금액/);
+ assert.match(await p.textContent("#variants"),/변화 없음/);
  await p.click("#pin");
  await p.selectOption("#receipt","exact");
  assert.match(await p.textContent("#difference"),/금액 누락/);

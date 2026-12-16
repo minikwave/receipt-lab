@@ -17,6 +17,11 @@
 <div id="difference" role="status"></div>
 </section>
 <div id="decisions" aria-live="polite"></div>
+<details id="whatIf" class="panel">
+<summary data-ko="조건 한 가지만 달라지면?">What if one field were different?</summary>
+<p data-ko="같은 시도 순서와 시각을 유지한 가상 비교입니다. 실제 증빙을 수정하거나 결제를 재시도하지 마세요.">Synthetic comparisons keep the same attempts and timing. Do not edit real evidence or repeat a payment.</p>
+<div id="variants"></div>
+</details>
 <section class="panel"><a id="save" download="practice.json" data-ko="연습 결과 받기 · JSON">Save exercise · JSON</a>
 <p data-ko="공개 52개 사례의 점수에 포함되지 않습니다. 저장한 파일은 Receipt Lab의 연습용 검사기로 대조하세요.">Separate from the 52 public cases. Use the practice checker in the Receipt Lab checkout.</p>
 <code>node check-practice.mjs practice.json</code>

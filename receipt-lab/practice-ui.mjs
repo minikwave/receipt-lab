@@ -1,4 +1,4 @@
-import {experiment,options,replayPractice} from "./practice.mjs";
+import {experiment,options,replayPractice,oneChange} from "./practice.mjs";
 import {guide} from "./guide.mjs";
 const el=id=>document.getElementById(id);
 const entries=[...document.querySelectorAll("[data-ko]")].map(n=>[n,n.textContent]);
@@ -58,10 +58,33 @@ el("openExercise").onchange=async()=>{
     fileState="invalid";draw();
   }
 };
+function showVariants(record,prior){
+  const list=el("variants");
+  list.replaceChildren();
+  const format=steps=>steps.map(s=>s.title+(s.codes?" ("+s.codes+")":"")).join(" / ");
+  for(const row of oneChange(record.settings)){
+    const [label,...names]=labels[row.key][Number(ko)];
+    const name=v=>names[options[row.key].indexOf(v)];
+    const item=document.createElement("article");
+    const title=document.createElement("strong");
+    title.textContent=label+"　"+name(row.from)+" → "+name(row.to);
+    item.append(title);
+    const trial=experiment({...record.settings,[row.key]:row.to});
+    const next=guide(trial.input,row.policies.map(p=>p.after),ko?"ko":"en");
+    row.policies.forEach((policy,i)=>{
+      const p=document.createElement("p");
+      p.textContent=(i?"B · ":"A · ")+(policy.changed?
+        format(prior[i])+" → "+format(next[i]):t("Unchanged","변화 없음"));
+      item.append(p);
+    });
+    list.append(item);
+  }
+}
 function draw(){
   const record=experiment({...state});
   const cards=guide(record.input,record.policies.map(p=>p.attempts),ko?"ko":"en");
   compare(record,cards);
+  showVariants(record,cards);
   el("decisions").replaceChildren();
   for(const [i,steps] of cards.entries()){
     const col=document.createElement("article");
