@@ -8,6 +8,14 @@
 <section class="panel"><div id="settings"></div>
 <p data-ko="영수증에 금액이 있으면 이 금액이 우선합니다. 별도 결제 기록은 누락된 금액만 보완합니다.">The receipt amount takes priority. The second policy can fill in a missing amount from the payment record.</p>
 <button id="reset" class="quiet" data-ko="처음 조건으로">Reset example</button></section>
+<section class="panel">
+<h2 data-ko="저장한 결과와 비교">Compare with a saved exercise</h2>
+<p data-ko="조건을 기준으로 고정하거나 직접 저장한 연습 JSON을 여세요. 두 정책을 다시 계산한 뒤 조건을 바꿔 보세요.">Pin these settings or reopen a JSON exercise saved here. Both policies run again on your device. Change one setting to see the effect.</p>
+<button id="pin" class="quiet" data-ko="현재 조건 고정">Pin current settings</button>
+<label for="openExercise" data-ko="연습 JSON 열기">Open practice JSON</label>
+<input type="file" id="openExercise" accept=".json,application/json" style="max-width:100%">
+<div id="difference" role="status"></div>
+</section>
 <div id="decisions" aria-live="polite"></div>
 <section class="panel"><a id="save" download="practice.json" data-ko="연습 결과 받기 · JSON">Save exercise · JSON</a>
 <p data-ko="공개 52개 사례의 점수에 포함되지 않습니다. 저장한 파일은 Receipt Lab의 연습용 검사기로 대조하세요.">Separate from the 52 public cases. Use the practice checker in the Receipt Lab checkout.</p>
