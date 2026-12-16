@@ -116,6 +116,24 @@ try{
  await p.click("#ask");
  await expectNoExport();
  assert.equal(await p.inputValue("#choice"),"");
+ await p.setViewportSize({width:320,height:740});
+ await p.click("#practice");
+ await p.waitForSelector("#receipt");
+ const idle=requests.length;
+ await p.selectOption("#receipt","exact");
+ await p.selectOption("#use","retry");
+ assert.match(await p.textContent("#decisions"),/기존 결과 조회/);
+ await p.selectOption("#use","reuse");
+ assert.match(await p.textContent("#decisions"),/duplicateEvidence/);
+ await p.selectOption("#use","late");
+ assert.match(await p.textContent("#decisions"),/staleEvidence/);
+ await p.click("#language");
+ assert.equal(await p.inputValue("#use"),"late");
+ await p.click("#reset");
+ assert.equal(await p.inputValue("#use"),"first");
+ assert.equal(await p.locator("#caseDownload").count(),0);
+ assert.equal(requests.length,idle);
+ assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  assert.deepEqual(errors,[]);
  console.log("BROWSER_PASS 52 local cases, Korean and English, 320/390/1280px, worker failure, recovery, peer consent, export clearing");
 }finally{
