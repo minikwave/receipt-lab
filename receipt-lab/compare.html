@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Receipt Lab · Compare decisions</title><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/matrix.css"></head>
+<body><main><header><a href="/">← Receipt Lab</a><button id="language" class="quiet">한국어</button></header>
+<section class="hero"><span class="tag" data-ko="합성 사례 52개 · 정책 2가지">52 SYNTHETIC CASES · TWO POLICIES</span>
+<h1 data-ko="우리 도구의 판정이 기준과 같을까요?">Does your tool reach the same decisions?</h1>
+<p data-ko="VERI-CORE가 만든 판정 대조 파일을 여세요. 이 기기에서 150개 시도를 다시 계산합니다. 파일은 전송하지 않습니다.">Open a decision matrix from verification-core. All 150 attempts run on this device. Your file stays here.</p></section>
+<section class="panel">
+<label for="matrixFile" data-ko="판정 대조 JSON 선택 · 최대 256 KiB">Choose decision matrix JSON · 256 KiB max</label>
+<input id="matrixFile" type="file" accept=".json,application/json">
+<div class="controls"><button id="example" data-ko="기준 예시로 체험">Try reference results</button>
+<button id="clear" class="quiet" data-ko="결과 지우기">Clear results</button></div>
+<p id="notice" role="status"></p>
+<div id="outcome" hidden><div id="scores"></div><h2 id="details"></h2><ol id="list"></ol>
+<details><summary data-ko="판정 내용의 SHA-256">SHA-256 of decision data</summary><code id="fingerprint"></code></details></div>
+<p data-ko="일치는 예상한 중단과 재시도를 포함합니다. 결제 실행 권한, 실행자 신원 또는 외부 채택을 증명하지 않습니다.">Matching includes expected stops and retries. A match does not verify operator identity, authorize a payment or establish adoption.</p></section>
+<section class="panel"><h2 data-ko="파일 만드는 법">Export from a trusted checkout</h2>
+<p data-ko="외부 도구의 원래 응답과 결과를 재검사할 때">Recheck a scored adapter round</p>
+<code>python3 -I -B exchange/adapter.py matrix profile.json round responses.jsonl result matrix.json</code>
+<p data-ko="공개 기준 결과를 직접 만들 때">Generate the public reference</p>
+<code>node scripts/railway-proof.mjs matrix matrix.json</code>
+<p data-ko="합성 사례의 결과만 사용하세요. 파일 해시는 실행자 신원을 보증하지 않습니다. 원본 응답은 별도로 보관하세요.">Use synthetic results only. Keep the original responses separately to check provenance.</p>
+<a href="https://github.com/minikwave/verification-core/blob/main/exchange/ADAPTER.md" data-ko="어댑터 연동 안내 ↗">Adapter guide ↗</a>
+</section></main><script type="module" src="/matrix-ui.mjs"></script></body></html>

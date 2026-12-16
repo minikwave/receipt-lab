@@ -8,7 +8,7 @@ for(const name of ["agent-manifest.json","review.network.json","links.json"]){
   const peer=load("peer"),app=load("receipt-lab");
   if(name==="review.network.json")assert.deepEqual(peer,app);
 }
-for (const script of ["check-work.mjs","check-export.mjs","test.mjs"]) {
+for (const script of ["check-work.mjs","check-export.mjs","check-matrix.mjs","test.mjs"]) {
   const run=spawnSync(process.execPath,[fileURLToPath(file("receipt-lab/"+script))],
     {stdio:"inherit",timeout:120000,env:{...process.env,LAB_ROLE:"",LAB_MODEL_DIR:"",PORT:""}});
   if(run.status!==0) process.exit(1);

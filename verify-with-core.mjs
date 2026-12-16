@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {pathToFileURL} from "node:url";
 import {resolve} from "node:path";
 import {createHash} from "node:crypto";
+import {sampleBytes,inspectMatrix} from "./receipt-lab/matrix.mjs";
 import {cases} from "./receipt-lab/cases.mjs";
 import {caseFile} from "./receipt-lab/case-file.mjs";
 import {compare_evidence} from "./receipt-lab/site-actions.mjs";
@@ -14,6 +15,10 @@ const {checkCase} = await import(modulePath.href);
 assert.equal(typeof checkCase,"function");
 assert.equal(new Set(cases.map(row => row.id)).size, 52);
 assert.equal(cases.length, 52);
+const {matrix}=await import(new URL("./railway-proof.mjs",modulePath).href);
+const all=Buffer.from(JSON.stringify(matrix())+"\n");
+assert.deepEqual(Buffer.from(await sampleBytes()),all);
+assert.deepEqual((await inspectMatrix(all)).totals,[52,52]);
 const digest = createHash("sha256");
 let evaluations=0, rejected=0;
 for (const {id} of [...cases].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)) {
