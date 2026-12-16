@@ -19,6 +19,50 @@ assert.throws(()=>classify("x".repeat(181)),/short/);
 for(const [field,value] of [["name","triage"],["tools",["triage"]],["tools",["unknown"]],["code","x"]]){
  const v=structuredClone(g);v.tools[1][field]=value;assert.throws(()=>validate(m,v));
 }
+import {guide,displayAmount,receiptAmount} from "./guide.mjs";
+import {prioritize} from "./advice.mjs";
+assert.equal(displayAmount("200","USD"),"2.00");
+assert.equal(displayAmount("0","USD"),"0.00");
+assert.equal(displayAmount("200","JPY"),"200");
+assert.equal(displayAmount("200","EUR"),"2.00");
+assert.equal(displayAmount("9007199254740993","USD"),"90071992547409.93");
+assert.equal(displayAmount("200",undefined),null);
+let explained=0;
+for(const {id,input} of cases) {
+ const results=compare_evidence({scenario:id});
+ const baseline=JSON.stringify(results);
+ for(const lang of ["en","ko"]) {
+  const cards=guide(input,results,lang);
+  assert.equal(cards.length,2);
+  for(const [policy,attempts] of cards.entries()){
+   assert.equal(attempts.length,results[policy].length);
+   attempts.forEach(({title,codes,notes},index)=>{
+    const decision=results[policy][index];
+    assert.equal(codes,decision.failedChecks.join(", ")||decision.use||"");
+    assert.equal(notes.length,Math.max(1,decision.failedChecks.length));
+    for(const text of [title,...notes]) {
+     assert.ok(typeof text==="string"&&text.length);
+     assert.equal(/[가-힣]/.test(text),lang==="ko");
+    }
+    if(!decision.mayContinue)assert.equal(title,lang==="ko"?"중단":"Stop");
+    if(decision.use==="retry")assert.match(title,/조회|Retrieve/);
+   });
+  }
+  explained++;
+ }
+ assert.equal(JSON.stringify(results),baseline);
+}
+const explain=(id)=>guide(cases.find(c=>c.id===id).input,oracle[id],"en");
+assert.match(explain("bound-fallback")[1][0].notes[0],/payment supplies/);
+assert.match(explain("mismatch")[1][0].notes[0],/conflicts/);
+assert.match(explain("payment-alone")[1][0].notes[0],/original receipt/);
+assert.match(explain("another-operation")[0][1].notes[0],/already claimed/);
+assert.match(explain("fallback-retry-and-reuse")[1][1].notes[0],/prior result/);
+assert.match(prioritize(oracle["bound-fallback"],"", "ko").action,/영수증/);
+assert.equal(receiptAmount({amountMinor:"0",capturedAmountMinor:"100"}),"0");
+assert.equal(receiptAmount({amountMinor:null,capturedAmountMinor:"9007199254740993"}),"9007199254740993");
+assert.throws(()=>guide(cases[0].input,oracle["another-operation"],"en"),/Attempt/);
+console.log("GUIDE_PASS",explained,"bilingual scenarios, both policies and every attempt");
 const pins=await load("runtime-files.json");
 assert.equal(pins.commit,"e4a8727d5c6807233b8976f28494bbdac7bc1c6e");
 assert.equal(pins.files.length,25);
@@ -47,6 +91,10 @@ const servers=["main","peer"].map((role,i)=>serve({worker,primary,peer,role,port
 try{
  await Promise.all(servers.map(s=>s.listening?Promise.resolve():once(s,"listening")));
  const scenario="bound-fallback",base={primary,peer,scenario};
+ assert.match(await (await fetch(primary+"/")).text(),/data-model="live"/);
+ assert.equal((await fetch(primary+"/guide.mjs")).status,200);
+ assert.equal((await fetch(peer+"/guide.mjs")).status,404);
+ trace.length=0; // Isolate the review trace from the preceding asset requests.
  await assert.rejects(review({...base,mode:"peer"}),/declined/);
  await assert.rejects(review({...base,budget:2}),/budget/);
  await assert.rejects(review({...base,mode:"peer",peer:peer+"/unlisted",consent:true}),/Unknown network/);

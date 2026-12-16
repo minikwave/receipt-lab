@@ -1,40 +1,46 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Receipt Lab · Verification Core</title><link rel="stylesheet" href="/style.css"></head>
-<body data-peer="{{PEER}}" ><main>
-<header><div><span class="mark">✓</span> Receipt Lab</div><small><a href="/work.html">Paid work review →</a> · <a href="/work-ko.html">한국어</a></small></header>
-<section class="hero"><span class="tag">SYNTHETIC USD RECEIPTS · LIVE CPU INFERENCE · GUIDED REVIEW</span>
-<h1>Can the agent continue?</h1><p>Ask about a receipt in English or Korean. Compare two evidence policies on the closest public example.</p>
-<form><input type="search" id="query" maxlength="180" aria-label="Ask about a synthetic receipt" placeholder="영수증에 금액이 없어요" required><button id="ask">Find example</button></form>
+<body data-peer="{{PEER}}" data-model="{{MODEL}}"><main>
+<header><div><span class="mark">✓</span> Receipt Lab</div>
+<div class="row"><a id="work" href="/work.html" data-ko="유료 업무 사례">Paid work examples</a>
+<button type="button" id="language" class="quiet" lang="ko">한국어</button></div></header>
+<section class="hero">
+<span class="tag" data-ko="합성 결제 사례 · USD">SYNTHETIC USD RECEIPTS</span>
+<h1 data-ko="이 증빙으로 다음 단계까지 진행할 수 있나요?">Can the agent continue?</h1>
+<p data-ko="영수증 금액이 비어 있다면 결제 내역으로 보완할 수 있을까요? 두 정책을 같은 예시에 적용해 보세요. 실제 결제는 발생하지 않습니다.">Can a payment record fill a blank on a receipt? Compare two policies on the same example. No money moves.</p>
+<form><input type="search" id="query" maxlength="180" autocomplete="off" aria-label="Ask about a synthetic receipt" placeholder="The receipt has no amount" required><button id="ask" data-ko="사례 찾기">Find example</button></form>
 <nav id="shortcuts" aria-label="Quick examples"></nav></section>
-<section class="panel"><div class="row"><label for="choice">All 52 scenarios</label><select id="choice"></select></div>
-<div id="facts"></div><p id="description"></p><details><summary>Inspect synthetic evidence</summary><pre id="raw"></pre></details></section>
+<section class="panel">
+<div class="row"><label for="choice" data-ko="전체 사례 52개">All 52 scenarios</label><select id="choice"></select></div>
+<div class="mode"><label><input type="checkbox" id="localMode"><span data-ko="이 기기에서 규칙만 비교">Compare rules on this device</span></label>
+<span id="status" role="status">Starting</span></div>
+<p id="modeNote"></p>
+<button id="retry" class="quiet" hidden data-ko="현재 사례 다시 확인">Retry selected example</button>
+<div id="verdict" hidden></div><div id="facts"></div><p id="description" role="alert"></p><details id="evidence"><summary data-ko="합성 증빙 원문 보기">Inspect synthetic evidence</summary><pre id="raw"></pre></details></section>
 <section id="decisions" aria-live="polite"></section>
 <section class="panel" id="advice" hidden>
-<div class="row"><h2>What to check next</h2><small id="focusMode"></small></div>
-<form id="clarify"><input id="follow" maxlength="180" autocomplete="off" aria-label="Focus this review" placeholder="Ask about this case, e.g. 통화가 다른가요?" required><button id="focusButton">Focus review</button></form>
-<div id="focusList" aria-live="polite"></div>
-<p id="focusNote"></p>
-<details id="modelDetail"><summary>How this was selected</summary>
-<p>Follow-ups stay on your device. A unique field match takes precedence. Otherwise a local bilingual classifier ranks the supported checks. Weak or unsupported matches use the fixed order. A and B identify the two policies, # indicates the attempt. Focusing on one issue never clears another.</p>
-<div class="row"><h2>Independent model check</h2><small id="basis"></small></div>
-<p id="next"></p>
-<div class="row"><span id="hint"></span><button id="infer" type="button" class="quiet">Run again</button></div>
-
+<div class="row"><h2 data-ko="다음 확인 사항">What to check next</h2><small id="focusMode"></small></div>
+<form id="clarify"><input id="follow" maxlength="180" autocomplete="off" aria-label="Focus this review" placeholder="Which currency?" required><button id="focusButton" data-ko="질문에 맞춰 정렬">Focus review</button></form>
+<div id="focusList" aria-live="polite"></div><p id="focusNote"></p>
+<details id="modelDetail"><summary data-ko="추천 근거 보기">How this was selected</summary>
+<p data-ko="추가 질문은 기기 안에서 처리합니다. 명확한 항목을 먼저 찾고, 애매하면 한영 분류기로 관련 항목을 정렬합니다. 근거가 약하면 기본 순서를 유지합니다. A와 B는 정책, #은 시도 번호입니다.">Follow-ups stay on this device. A unique field match takes precedence. Otherwise a local bilingual classifier ranks supported checks. Weak matches keep the fixed order. A and B identify policies, # indicates the attempt.</p>
+<div class="row"><h2 data-ko="모델의 독립 검토">Independent model check</h2><small id="basis"></small></div>
+<p id="next"></p><div class="row"><span id="hint"></span><button id="infer" type="button" class="quiet" data-ko="다시 실행">Run again</button></div>
 <p id="comparison"></p><p id="elapsed"></p>
-<p>Each agent runs SmolLM2 on a summary of the same record. A classifier trained on 48 separate synthetic examples scores all eight topics. The reviewer sees the list in reverse order. Only consistent topics supported by the policy checks qualify. Otherwise a rule selects this comparison question. The checklist above prioritizes your follow-up and keeps every blocker visible. No model output can authorize a payment.</p>
-</details><button id="again" type="button" class="quiet">Repeat checks</button></section>
+<p data-ko="두 에이전트가 같은 기록을 서로 다른 주제 순서로 검토합니다. 두 추천이 일치하고 정책 검사에도 근거가 있으면 추천을 채택합니다. 그 외에는 고정 규칙으로 선택합니다. 모델은 결제를 승인할 수 없습니다.">Each agent runs SmolLM2 on the same record. A classifier trained on 48 separate synthetic examples scores eight topics. The reviewer sees them in reverse order. Both must choose the same supported topic. Otherwise a rule selects the question. The model cannot authorize a payment.</p>
+</details><button id="again" type="button" class="quiet" data-ko="현재 사례 다시 검사">Repeat checks</button></section>
 <section class="panel" id="exportPanel" hidden>
-<div class="row"><h2>Reproduce this result</h2><a id="caseDownload" download="receipt-case.json">Download case · JSON</a></div>
-<p><a id="permalink" rel="noreferrer" target="_blank">Open this example in a new tab</a> · <a href="https://github.com/minikwave/verification-core/blob/7c84651a01fdfc1cd5c2fbc4ca2958797a3ab1ab/docs/case-file.md" rel="noreferrer" target="_blank">Offline instructions</a></p>
-<p>The file contains the public case ID, input hash and both decisions. The file omits your question and the model’s suggestions. This is a synthetic comparison.</p>
-<code>node scripts/check-case.mjs receipt-case.json</code>
-</section>
-<section class="panel"><div class="row"><h2>Review trace</h2><span id="status" role="status">Starting</span></div>
+<div class="row"><h2 data-ko="결과 재현하기">Reproduce this result</h2><a id="caseDownload" download="receipt-case.json" data-ko="사례 내려받기 · JSON">Download case · JSON</a></div>
+<p><a id="permalink" rel="noreferrer" target="_blank" data-ko="새 탭에서 열기">Open this example in a new tab</a> · <a href="https://github.com/minikwave/verification-core/blob/7c84651a01fdfc1cd5c2fbc4ca2958797a3ab1ab/docs/case-file.md" rel="noreferrer" target="_blank" data-ko="오프라인 확인 방법">Offline instructions</a></p>
+<p data-ko="공개 사례 ID, 입력 해시, 두 정책의 결정을 저장합니다. 질문과 모델 추천은 제외합니다. 실거래를 증명하지 않습니다.">The file contains a public case ID, input hash and both decisions. It omits your question and the model’s suggestions. This is a synthetic comparison.</p>
+<code>node scripts/check-case.mjs receipt-case.json</code></section>
+<section class="panel" id="tracePanel"><h2 data-ko="검토 이력">Review trace</h2>
 <ol id="trace"></ol>
-<details id="peerbox"><summary>Check with a second site</summary>
-<p>Load the network at <b id="destination"></b> for this review only. Your browser requests its manifest and graph, then runs the graph here using this site’s inference service. The peer receives no question or receipt. Your browser runs the rules locally and checks the example ID with this site's read-only MCP tool.</p>
-<div class="row"><button id="decline" class="quiet">Decline</button><button id="allow">Allow once</button></div></details></section>
-<footer>Typed questions stay in your browser. Use synthetic examples only. A local classifier selects an example. The reference engine sends the example ID and synthetic tool exchanges to this site's CPU model adapter. No payment can be made.<br>
-<a href="https://github.com/minikwave/verification-core/releases/tag/v0.1.0" rel="noreferrer">Release and test report</a> · <a href="/agent-manifest.json">Manifest</a> · <a href="/LICENSE">MIT license</a> · <a href="/NOTICE.txt">Runtime credits</a> · <a href="/runtime/LICENSE.txt">Apache 2.0</a></footer>
+<details id="peerbox"><summary data-ko="두 번째 사이트로 교차 확인">Check with a second site</summary>
+<p><span data-ko="이번 검토에만 아래 주소의 구성을 가져옵니다.">Load this network for one review.</span> <b id="destination"></b></p>
+<p data-ko="브라우저가 상대 사이트에서 구성 정보와 그래프만 받습니다. 질문이나 영수증은 보내지 않습니다. 추론과 읽기 전용 기준값 조회는 현재 사이트에서 진행합니다.">Your browser requests the peer’s manifest and graph, then runs them here. The peer receives no question or receipt. The current site handles inference and the read-only MCP reference check.</p>
+<div class="row"><button id="decline" class="quiet" data-ko="거절">Decline</button><button id="allow" data-ko="이번만 허용">Allow once</button></div></details></section>
+<footer><p data-ko="실제 결제 정보나 개인정보를 입력하지 마세요. 질문은 브라우저 안에서 처리합니다. 실시간 검토는 공개 사례 ID와 합성 검사 결과를 현재 사이트에 전송합니다.">Use only synthetic examples. Typed questions stay in your browser. Live review sends a public case ID and synthetic tool exchanges to this site's model adapter.</p>
+<a href="https://github.com/minikwave/receipt-lab" rel="noreferrer" data-ko="소스와 참여 방법">Source and contributing</a> · <a href="https://github.com/minikwave/verification-core/releases/tag/v0.1.0" rel="noreferrer" data-ko="릴리스 및 검사 결과">Release and test report</a> · <a href="/agent-manifest.json">Manifest</a> · <a href="/LICENSE">MIT</a> · <a href="/NOTICE.txt">Credits</a> · <a href="/runtime/LICENSE.txt">Apache 2.0</a></footer>
 </main><script type="module" src="/app.mjs"></script></body></html>

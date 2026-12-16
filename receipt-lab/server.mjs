@@ -13,7 +13,7 @@ const tool={name:"expected_decisions",description:"Read expected decisions for a
  annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}};
 const publicFiles=["review.network.json","agent-manifest.json","links.json"];
 const referenceFiles=["runtime/LICENSE.txt","runtime/README.md","runtime/action-bridge.js","runtime/action-transport.js","runtime/actions.js","runtime/cruse.js","runtime/discovered-actions.js","runtime/engine.js","runtime/execution-stream.js","runtime/form-actions.js","runtime/generated/graph.gen.mjs","runtime/generated/sly_data.gen.mjs","runtime/generated/validation.gen.mjs","runtime/hocon.js","runtime/kernel.js","runtime/llm.js","runtime/mcp.js","runtime/model.js","runtime/remote.js","runtime/runner.js","runtime/sandbox-worker.js","runtime/sandbox.js","runtime/trace.js","runtime/turn-control.js","runtime/web-crypto.js"];
-const mainFiles=["work.html","work-ko.html","work.mjs","work.css","walkthrough.json",...referenceFiles,...publicFiles,"advice.mjs","crosscheck.mjs","NOTICE.txt","app.mjs","case-file.mjs","style.css","index.html","model.mjs","site-actions.mjs","cases.mjs","decide.mjs","runtime.mjs","LICENSE"];
+const mainFiles=["work.html","work-ko.html","work.mjs","work.css","walkthrough.json",...referenceFiles,...publicFiles,"advice.mjs","guide.mjs","crosscheck.mjs","NOTICE.txt","app.mjs","case-file.mjs","style.css","index.html","model.mjs","site-actions.mjs","cases.mjs","decide.mjs","runtime.mjs","LICENSE"];
 const send=(res,status,x,type="application/json")=>{
  res.writeHead(status,{"Content-Type":type+"; charset=utf-8"});
  res.end(x===undefined?undefined:typeof x==="string"?x:JSON.stringify(x));

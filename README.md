@@ -8,6 +8,14 @@ Compare two policies on the same 52 synthetic scenarios. A missing amount is dif
 
 The model recommends a topic to inspect. The policy checks are deterministic. The example has no wallet, charge endpoint, or permission to release funds. Use synthetic questions only.
 
+## Try the rules on your own machine
+
+From this checkout, run `node receipt-lab/server.mjs` with Node.js 22.14 or 24.22 and no deployment environment variables. Open [the loopback site](http://127.0.0.1:41765/). Use English or 한국어, choose any of the 52 public examples and compare every attempt side by side. Try **Retry** and **Reuse** to see why retrieving a result differs from starting another operation.
+
+Without model files the page starts in **Compare rules on this device**. The browser recomputes both policies with the bundled rules. The preview makes no model, MCP or peer requests, and does not enable the live export. Static files still need a local web server. The examples without transaction or currency fields assume the caller has already verified their binding. Only use synthetic examples.
+
+On a model-enabled instance, a failed review or declined peer connection clears prior results and downloads. Retry the selected example on the primary site or explicitly select local comparison. This starts a separate preview. Returning to live mode starts a new primary review. The language button changes presentation without another review.
+
 ## Fast local test
 
 Use Node.js 22.14 or 24.22. No npm install, API key, or model weights are needed for the offline checks.
@@ -16,7 +24,7 @@ Use Node.js 22.14 or 24.22. No npm install, API key, or model weights are needed
 node check.mjs
 ```
 
-The checks verify the pinned runtime files, 104 policy results, the public case file format, a separate 22-decision walkthrough, input selection and interruption handling. Protocol tests inject a local inference worker. The interactive demo needs the real model.
+The checks verify the pinned runtime files, 104 policy results, the public case file format, a separate 22-decision walkthrough, input selection and interruption handling. Protocol tests inject a local inference worker. The live model review and verified download need the real model.
 
 ## Check a downloaded case independently
 

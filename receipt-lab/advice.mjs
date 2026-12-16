@@ -101,13 +101,13 @@ export function keywordTopic(topics,query){
  const hits=topics.filter(k=>explicit[k]?.test(query));
  return hits.length===1?hits[0]:null;
 }
-export function prioritize(decisions,query=""){
+export function prioritize(decisions,query="",language){
  const topics=grounded(decisions);
  const named=keywordTopic(topics,query);
  const focus=named??focusTopic(query);
  const personalized=Boolean(focus&&topics.includes(focus));
  const topic=personalized?focus:topics[0];
- const ko=/[가-힣]/.test(query)?1:0;
+ const ko=language===undefined?Number(/[가-힣]/.test(query)):Number(language==="ko");
  return {topic,personalized,method:named?"field":personalized?"model":"fixed",defaultTopic:topics[0],topics,action:steps[topic][ko],
    cards:[topic,...topics.filter(t=>t!==topic)].map(key=>{
      const attempts=[];
