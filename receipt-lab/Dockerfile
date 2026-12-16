@@ -12,5 +12,5 @@ COPY *.mjs *.json *.css *.html *.py topics.npz LICENSE NOTICE.txt ./
 COPY runtime ./runtime
 USER 10001
 ENV LAB_MODEL_DIR=/opt/model LAB_PYTHON=/usr/local/bin/python
-RUN node check-work.mjs && node check-export.mjs && node test.mjs && python check_model.py && python -c "from rank import Ranker,public_cases;import json;from pathlib import Path; m=Ranker(Path('/opt/model'),'probe');print('ONNX_BUILD_OK',m.inspect(json.loads(public_cases())[0]['input']))"
+RUN node check-work.mjs && node check-export.mjs && node check-matrix.mjs && node test.mjs && python check_model.py && python -c "from rank import Ranker,public_cases;import json;from pathlib import Path; m=Ranker(Path('/opt/model'),'probe');print('ONNX_BUILD_OK',m.inspect(json.loads(public_cases())[0]['input']))"
 CMD ["node","server.mjs"]

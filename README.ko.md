@@ -36,3 +36,7 @@ Node.js 22.14 또는 24.22에서 `node check.mjs`로 합성 사례를 검사합�
 ## 연습실
 
 [연습실](https://receipt-lab-production.up.railway.app/practice.html)에서 다섯 조건을 바꾸고 두 정책의 판단을 비교합니다. 같은 증빙으로 작업을 다시 시도하거나 다른 작업에 재사용해 보세요. 별도 모델 호출 없이 이 기기에서 계산합니다. 실제 거래 자료는 입력하지 않습니다. 연습 결과를 내려받은 뒤 이 저장소에서 `node check-practice.mjs practice.json`으로 재현하세요. 공식 52개 사례의 결과와 별도이며 지급을 허용하지 않습니다.
+
+## 내 도구의 판정 대조
+
+[결과 대조 화면](https://receipt-lab-production.up.railway.app/compare.html)에서 [VERI-CORE 어댑터 내보내기](https://github.com/minikwave/verification-core/blob/main/exchange/ADAPTER.md#open-the-104-decisions-in-receipt-lab)로 만든 파일을 여세요. 52개 사례와 두 정책의 총 150개 시도를 브라우저에서 다시 계산합니다. 차이가 있으면 사례, 정책, 시도 번호, 실패 사유를 확인할 수 있습니다. 파일을 서버로 전송하지 않으며 모델도 호출하지 않습니다. 실행자와 실제 채택 여부는 원래 교환 기록으로 따로 확인하세요.

@@ -104,3 +104,7 @@ Open `/practice.html`, pin the current example or choose the unmodified JSON dow
 Open `/practice.html` and expand **What if one field were different?** See both policies under six alternative settings. Each row varies one of the receipt amount, payment record, receipt transaction ID or receipt currency. The operation, clock and attempt order stay fixed. Each exercise gets a fresh ledger. These hypothetical outcomes do not recommend changing real receipts or repeating a payment. They do not add cases to the public score.
 
 Run `node check-practice.mjs --trusted-core /absolute/path/to/verification-core` with your trusted installation to compare all 144 settings and 1,728 single-field policy comparisons offline.
+
+## Inspect an adapter decision matrix
+
+Open [Compare results](https://receipt-lab-production.up.railway.app/compare.html) or use the local server at /compare.html. Follow the [export guide](https://github.com/minikwave/verification-core/blob/main/exchange/ADAPTER.md#open-the-104-decisions-in-receipt-lab). The page checks the full v1 envelope, replays 104 policy outcomes across 150 attempts, and links differences to the original public scenarios. Its file check is local and calls no model. A digest can be recalculated by anyone. Check the original exchange separately for evidence of who ran the tool. Run `node check.mjs` and `node verify-with-core.mjs --trusted-core ../verification-core` for the local and cross-project checks.
