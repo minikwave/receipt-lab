@@ -200,3 +200,18 @@ console.log("GUARD_PASS",combinations,"topic pairs across 52 cases. Unknown or f
 const trained=await readFile(new URL("./topics.npz",import.meta.url));
 assert.equal(createHash("sha256").update(trained).digest("hex"),"18463ee77febdd2a1d2110cb905f5e0cea61566308ef4b15d82c38c54d7c7fba");
 console.log("PROBE_PASS trained classifier SHA-256, same 8 topics and 52 public inputs");
+
+
+const {experiment,options}=await import("./practice.mjs");
+const basePractice={receipt:"exact",payment:"exact",transaction:"same",currency:"USD",use:"first"};
+for(const [use,want] of [["retry","retry"],["reuse","duplicateEvidence"],["late","staleEvidence"]]){
+  const seen=experiment({...basePractice,use});
+  for(const policy of seen.policies){
+    const last=policy.attempts.at(-1);
+    assert.equal(want==="retry"?last.use:last.failedChecks.includes(want),want==="retry"?"retry":true);
+  }
+}
+assert.throws(()=>experiment({...basePractice,rawReceipt:"personal"}));
+assert.throws(()=>experiment({...basePractice,transaction:"user-input"}));
+assert.equal(Object.values(options).reduce((n,x)=>x.length*n,1),144);
+console.log("PRACTICE_PASS 144 combinations available, retry, reuse and expiry");

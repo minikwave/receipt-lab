@@ -32,3 +32,7 @@ Node.js 22.14 또는 24.22에서 `node check.mjs`로 합성 사례를 검사합�
 [Verification Core v0.2.0](https://github.com/minikwave/verification-core/releases/tag/v0.2.0)을 사용할 때는 옆에 `core-consumer` 폴더를 만들고 그 안에서 릴리스에 안내된 대로 오프라인 설치를 진행하세요. 이 저장소로 돌아와 `node verify-with-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core`를 실행하면 설치본으로 두 정책을 대조합니다.
 
 소스로 검사하려면 신뢰할 수 있는 [Verification Core 사본](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4)을 옆 폴더에 두고 `node verify-with-core.mjs --trusted-core ../verification-core`를 실행합니다. 지정한 경로의 코드를 실행하므로 검토한 폴더만 사용하세요. 정상 판정 104개와 변경된 판정 104개의 거부 여부를 대조합니다.
+
+## 연습실
+
+[연습실](https://receipt-lab-production.up.railway.app/practice.html)에서 다섯 조건을 바꾸고 두 정책의 판단을 비교합니다. 같은 증빙으로 작업을 다시 시도하거나 다른 작업에 재사용해 보세요. 별도 모델 호출 없이 이 기기에서 계산합니다. 실제 거래 자료는 입력하지 않습니다. 연습 결과를 내려받은 뒤 이 저장소에서 `node check-practice.mjs practice.json`으로 재현하세요. 공식 52개 사례의 결과와 별도이며 지급을 허용하지 않습니다.

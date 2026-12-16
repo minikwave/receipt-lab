@@ -85,3 +85,9 @@ node verify-with-core.mjs --trusted-core ../verification-core
 ```
 
 This regenerates every case from the lab, asks the independent checker to recompute both policies and flips a decision under each policy to verify rejection. Expect 104 evaluations and 104 rejected alterations. Share the JSON summary and the two commit IDs for a reproduction report. Exclude payment records and credentials. A passing synthetic test does not establish a real integration.
+
+## Practice with controlled inputs
+
+Open [Practice](https://receipt-lab-production.up.railway.app/practice.html) and change the five selectors. The page computes two policies on the device with no model or payment call. Each change resets the ledger. The optional second attempt reuses it. These 144 combinations are exercises, separate from the 52 published cases. Do not put real receipts in this tool.
+
+Run `node check-practice.mjs practice.json` on the original exercise download to reproduce it offline. A match never allows payment. To compare every exercise against a trusted source checkout or installed package, run `node check-practice.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core`. Expect 288 policy evaluations covering 504 attempts.
