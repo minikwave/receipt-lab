@@ -98,3 +98,9 @@ Run `node check-practice.mjs practice.json` on the original exercise download to
 Open `/practice.html`, pin the current example or choose the unmodified JSON downloaded by the exercise. The browser recreates the decisions under both policies and compares every byte before using the settings. Change a field to compare the attempts, reasons and next steps. A changed or unreadable file clears the baseline. Reset clears the comparison. The import is limited to 16 KiB and makes no network requests. Only use the fictional exercise files. A match does not authenticate a sender, authorize execution or establish adoption.
 
 연습 화면에서 기준 조건을 고정하거나 저장한 JSON을 다시 여세요. 영수증 금액과 거래 ID 등을 바꾸면 정책별로 어떤 시도의 판단이 달라졌는지 확인할 수 있습니다. 실제 영수증·개인정보를 넣지 마세요.
+
+### Explore one variable at a time
+
+Open `/practice.html` and expand **What if one field were different?** See both policies under six alternative settings. Each row varies one of the receipt amount, payment record, receipt transaction ID or receipt currency. The operation, clock and attempt order stay fixed. Each exercise gets a fresh ledger. These hypothetical outcomes do not recommend changing real receipts or repeating a payment. They do not add cases to the public score.
+
+Run `node check-practice.mjs --trusted-core /absolute/path/to/verification-core` with your trusted installation to compare all 144 settings and 1,728 single-field policy comparisons offline.

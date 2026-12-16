@@ -38,3 +38,22 @@ export function replayPractice(bytes) {
   if(bytes.length!==expected.length||!expected.every((b,i)=>bytes[i]===b))throw Error("Practice file changed");
   return clean;
 }
+
+
+// Evaluate independent hypothetical exercises. Only one evidence field varies.
+// Keep the task history and timing identical across each pair.
+export function oneChange(settings) {
+  const baseline=experiment({...settings});
+  const rows=[];
+  for(const key of ["receipt","payment","transaction","currency"]){
+    for(const value of options[key]){
+      if(value===settings[key])continue;
+      const trial=experiment({...settings,[key]:value});
+      rows.push({key,from:settings[key],to:value,policies:trial.policies.map(({policy,attempts},i)=>({
+        policy,before:baseline.policies[i].attempts,after:attempts,
+        changed:JSON.stringify(attempts)!==JSON.stringify(baseline.policies[i].attempts)
+      }))});
+    }
+  }
+  return rows;
+}
