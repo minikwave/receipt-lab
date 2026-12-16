@@ -84,7 +84,16 @@ Both approaches import executable JavaScript. The second approach uses a source 
 node verify-with-core.mjs --trusted-core ../verification-core
 ```
 
-This regenerates every case from the lab, asks the independent checker to recompute both policies and flips a decision under each policy to verify rejection. Expect 104 evaluations and 104 rejected alterations. Share the JSON summary and the two commit IDs for a reproduction report. Exclude payment records and credentials. A passing synthetic test does not establish a real integration.
+The checker compares 104 policy results from 52 public cases and changes each of the 150 attempts individually, including retries. All 150 changes must be rejected. Both the installation and source checkout use the released case API. A checkout containing the additional exchange exporter also checks that its output matches byte for byte.
+
+To take the results to [Compare results](https://receipt-lab-production.up.railway.app/compare.html), choose an unused output path. The first command stops if the file already exists. The second tests an installation without the source exporter and checks that an existing file survives a second run.
+
+```sh
+node verify-with-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core --matrix decisions.json
+node check-installed-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core
+```
+
+Share the summary, package version and lab revision for reproduction. Keep payment records and credentials private. A successful synthetic test does not establish a real integration.
 
 ## Practice with controlled inputs
 

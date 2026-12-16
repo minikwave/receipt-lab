@@ -31,7 +31,14 @@ Node.js 22.14 또는 24.22에서 `node check.mjs`로 합성 사례를 검사합�
 
 [Verification Core v0.2.0](https://github.com/minikwave/verification-core/releases/tag/v0.2.0)을 사용할 때는 옆에 `core-consumer` 폴더를 만들고 그 안에서 릴리스에 안내된 대로 오프라인 설치를 진행하세요. 이 저장소로 돌아와 `node verify-with-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core`를 실행하면 설치본으로 두 정책을 대조합니다.
 
-소스로 검사하려면 신뢰할 수 있는 [Verification Core 사본](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4)을 옆 폴더에 두고 `node verify-with-core.mjs --trusted-core ../verification-core`를 실행합니다. 지정한 경로의 코드를 실행하므로 검토한 폴더만 사용하세요. 정상 판정 104개와 변경된 판정 104개의 거부 여부를 대조합니다.
+소스로 검사하려면 신뢰할 수 있는 [Verification Core 사본](https://github.com/minikwave/verification-core/tree/321efbe4efc9e1aec346ef8bd6315804514f7ce4)을 옆 폴더에 두고 `node verify-with-core.mjs --trusted-core ../verification-core`를 실행합니다. 지정한 경로의 코드를 실행하므로 검토한 폴더만 사용하세요. 설치본과 소스 모두 공개 사례 52개의 정책별 판정 104개를 계산하고, 재시도를 포함한 150개 시도를 하나씩 바꿔 거부 여부를 확인합니다.
+
+[결과 대조 화면](https://receipt-lab-production.up.railway.app/compare.html)에서 열 파일이 필요하면 첫 명령에 새 파일 이름을 지정합니다. 기존 파일은 덮어쓰지 않습니다. 두 번째 명령은 소스 전용 스크립트가 없는 설치본에서 내보내기와 기존 파일 보존을 확인합니다.
+
+```sh
+node verify-with-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core --matrix decisions.json
+node check-installed-core.mjs --trusted-core ../core-consumer/node_modules/@minikwave/verification-core
+```
 
 ## 연습실
 
